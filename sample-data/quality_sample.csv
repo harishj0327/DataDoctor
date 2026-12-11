@@ -1,0 +1,13 @@
+customer,age,spend,segment,region
+Ada,32,125.5,retail,North
+Ben,29,88.0,enterprise,West
+Cam,,91.2,retail,East
+Dee,44,103.8,enterprise,South
+Eli,37,97.4,retail,West
+Fern,41,112.0,enterprise,North
+Gus,35,86.5,retail,East
+Hal,28,94.1,retail,South
+Ivy,39,105.2,enterprise,West
+Jae,33,99.9,retail,North
+Kai,31,100000.0,enterprise,East
+Ben,29,88.0,enterprise,West

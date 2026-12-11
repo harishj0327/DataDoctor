@@ -1,0 +1,13 @@
+import axios from 'axios';
+const api = axios.create({baseURL:import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api'});
+export const getStats=()=>api.get('/dashboard/stats').then(r=>r.data);
+export const getHistory=()=>api.get('/history').then(r=>r.data);
+export const getAnalysis=id=>api.get(`/dataset/${id}/analysis`).then(r=>r.data);
+export const getPreview=(id,page=1,search='')=>api.get(`/dataset/${id}/preview`,{params:{page,search}}).then(r=>r.data);
+export const uploadDataset=(file,onProgress)=>{const d=new FormData();d.append('file',file);return api.post('/upload',d,{onUploadProgress:e=>{if(e.total)onProgress?.(Math.round(e.loaded/e.total*100))}}).then(r=>r.data)};
+export const analyzeDataset=id=>api.post(`/analyze/${id}`).then(r=>r.data);
+export const cleanDataset=(id,operations,preview=false)=>api.post(`/clean/${id}`,{operations},{params:{preview}}).then(r=>r.data);
+export const deleteDataset=id=>api.delete(`/history/${id}`);
+export const downloadUrl=(id,kind)=>`${api.defaults.baseURL}/download/${id}/${kind}`;
+export const reportUrl=id=>`${api.defaults.baseURL}/reports/${id}/pdf`;
+export const apiHealth=()=>api.get('/health').then(r=>r.data);

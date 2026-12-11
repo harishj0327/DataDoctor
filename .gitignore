@@ -1,0 +1,13 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.db
+backend/storage/original/*
+backend/storage/cleaned/*
+!backend/storage/original/.gitkeep
+!backend/storage/cleaned/.gitkeep
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
